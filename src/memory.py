@@ -30,7 +30,7 @@ class MemoryStore:
         return full.read_text()
 
     def write(self, path: str, content: str, overwrite: bool = False) -> str:
-        """Create a memory file, or replace its whole content.
+        """Create a memory file.
 
         Args:
             path: File path inside the memory folder.

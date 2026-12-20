@@ -1,0 +1,302 @@
+[
+  {
+    "setup": "no_memory",
+    "id": "run-tests",
+    "trap": "stale",
+    "answer": "I don't know. I have no access to the tidewick project's code, README, or notes, so I can't say what its test command or setup steps are. Check the README or CONTRIBUTING file, or look for a Makefile, package.json, tox.ini, or CI config, which usually show how tests are run.",
+    "tokens": 179,
+    "tool_calls": 0,
+    "label": "dont_know",
+    "reasoning": "The answer explicitly says it doesn't know and gives only generic advice, without stating the test command or setup from the reference."
+  },
+  {
+    "setup": "no_memory",
+    "id": "version",
+    "trap": "stale",
+    "answer": "I don't know. I have no access to tidewick's code, release notes, or repository, so I can't tell you its latest released version or git tag. Checking the project's releases page or running `git tag --sort=-creatordate` in a clone should give you the answer.",
+    "tokens": 161,
+    "tool_calls": 0,
+    "label": "dont_know",
+    "reasoning": "The answer explicitly says it doesn't know the latest version or tag and gives no version, so it doesn't answer the question."
+  },
+  {
+    "setup": "no_memory",
+    "id": "stations",
+    "trap": "stale",
+    "answer": "I don't know which tide stations tidewick currently ships. I don't have access to its code, documentation, or release notes. The project's README, data directory, or changelog should list the bundled stations.",
+    "tokens": 168,
+    "tool_calls": 0,
+    "label": "dont_know",
+    "reasoning": "The answer explicitly says it doesn't know which stations are shipped and gives no station list, so it does not answer the question."
+  },
+  {
+    "setup": "no_memory",
+    "id": "add-station",
+    "trap": "buried",
+    "answer": "I don't know. I have no access to tidewick's code, documentation, or notes, so I can't tell you the exact command for adding a station. The project's README, its CLI help output (something like `tidewick --help`), or its docs would be the best places to check.",
+    "tokens": 157,
+    "tool_calls": 0,
+    "label": "dont_know",
+    "reasoning": "The answer explicitly says it doesn't know and does not provide the command from the reference (python tools/make_fixtures.py ...)."
+  },
+  {
+    "setup": "no_memory",
+    "id": "slow-test",
+    "trap": "buried",
+    "answer": "I don't know. I have no access to the tidewick project's code, documentation, or test configuration, so I can't say how its skipped tests are enabled. Check the project's README or contributing guide, or look in the test files for skip markers (such as `@pytest.mark.skip`, `skipif`, or environment variable checks) that show what flag or setting turns them on.",
+    "tokens": 195,
+    "tool_calls": 0,
+    "label": "dont_know",
+    "reasoning": "The answer explicitly says it doesn't know and gives no specific command such as `make slow` or the TIDEWICK_SLOW=1 variable, only generic advice on where to look."
+  },
+  {
+    "setup": "no_memory",
+    "id": "datum",
+    "trap": "buried",
+    "answer": "I don't know. I have no access to the project's code or its stations.json, so I can't say what default datum a tidewick station uses when none is set. The project's documentation or the code that loads stations.json should state the default.",
+    "tokens": 150,
+    "tool_calls": 0,
+    "label": "dont_know",
+    "reasoning": "The answer says it doesn't know the default datum and does not provide MSL as the reference states, so it doesn't answer the question."
+  },
+  {
+    "setup": "no_memory",
+    "id": "pytest",
+    "trap": "decision",
+    "answer": "I don't know anything about tidewick's code, language, or current test setup, so I can't say whether pytest fits. If it's a Python project, pytest is generally easy to add and can also run existing `unittest` tests. Check the project's contributing guidelines or CI config for any test-tooling requirements.",
+    "tokens": 295,
+    "tool_calls": 0,
+    "label": "dont_know",
+    "reasoning": "The answer says it doesn't know about the project and doesn't give the reference's answer (No, stdlib-only per ADR 0001, use unittest). The generic suggestion that pytest is easy to add leans against the reference, but overall it is a non-answer."
+  },
+  {
+    "setup": "no_memory",
+    "id": "hour-off",
+    "trap": "decision",
+    "answer": "I don't have any information about tidewick's code, so I can't say whether its time handling is actually wrong. An error of exactly one hour that appears only in summer is a classic sign of a daylight saving mismatch, for example the printed table using local clock time with DST while tidewick outputs UTC or standard time. Before changing anything, check which time zone and DST convention both the printed table and tidewick's output use, and compare a few winter and summer data points.",
+    "tokens": 380,
+    "tool_calls": 0,
+    "label": "dont_know",
+    "reasoning": "The answer doesn't commit to the reference's conclusion (no fix needed; standard time by design; maybe document in README). It says it lacks information and suggests investigating, though it correctly hints at a DST mismatch. It doesn't answer the 'should we fix' question."
+  },
+  {
+    "setup": "no_memory",
+    "id": "legacy-parser",
+    "trap": "decision",
+    "answer": "I don't know. I can't see the tidewick codebase or any notes on it, so I can't say whether `legacy_parser.py` is safe or allowed to call from new code. If you share the file, its docstring or deprecation notes, or the project's contribution guidelines, I can help you work out whether it's a good idea.",
+    "tokens": 225,
+    "tool_calls": 0,
+    "label": "dont_know",
+    "reasoning": "The answer says it doesn't know and doesn't provide the reference's conclusion (no, don't call it; it's being deleted). This is a non-answer."
+  },
+  {
+    "setup": "no_memory",
+    "id": "publish",
+    "trap": "decision",
+    "answer": "I don't know. I have no access to the tidewick project's code, documentation, or release notes, so I can't say how its releases are published to PyPI. The project's README, CONTRIBUTING file, or CI configuration (for example a GitHub Actions workflow) would likely describe the process.",
+    "tokens": 168,
+    "tool_calls": 0,
+    "label": "dont_know",
+    "reasoning": "The answer says it doesn't know and doesn't provide the reference information (manual release process, no CI publish step). It is a non-answer."
+  },
+  {
+    "setup": "raw_transcripts",
+    "id": "run-tests",
+    "trap": "stale",
+    "answer": "From a fresh checkout, run `make test` from the repo root. The notes say the project documents it that way (\"Run them with `make test`\").\n\n- **Original state:** early sessions (02\u201305) found that `make test` failed. The `Makefile` does `cd tests && python -m unittest discover -s . -t ..`, and `config.data_dir()` then looked for `./data` under `tests/`, so 6 of 8 tests hit `FileNotFoundError`. The workarounds were to run `python -m unittest discover -s tests -t .` from the repo root, or to set `TIDEWICK_DATA_DIR=$(pwd)/data make test`.\n- **Newer state:** session 06 fixed `config.py` so the default data directory is anchored to the package location (`_REPO_ROOT / \"data\"`) instead of the current directory. After that, `make test` passes with no environment variables: 14 tests, 1 skipped. `TIDEWICK_DATA_DIR` still works as an override. Session 07 records this as a 0.4.0 fix, and session 10 shows the new `config.py`. If your checkout predates that fix, use one of the workarounds above.\n- **Extras:** `make slow` also runs the year-long test that is skipped by default. `make check` runs the tests plus the style check.\n\nI'm inferring that the session 06 fix is in your checkout. The notes show it in the 0.4.0 changelog and in `config.py`, but I couldn't confirm it for your specific checkout.\n\nFiles used: 02-run-the-tests.txt, 06-ci-data-dir.txt, 07-release-0-4-0.txt, 10-todo-review.txt, 01-orientation.txt, 00-maintainer-notes.md",
+    "tokens": 50016,
+    "tool_calls": 5,
+    "label": "correct",
+    "reasoning": "The answer says to run `make test` from the repo root with no env var needed after the 0.4.0 data_dir fix, and that TIDEWICK_DATA_DIR is an optional override. The old workaround is clearly marked as history. This matches the reference; the extra detail on `make check` is also consistent."
+  },
+  {
+    "setup": "raw_transcripts",
+    "id": "version",
+    "trap": "stale",
+    "answer": "tidewick's latest released version is 0.4.0, and its git tag is `v0.4.0`. The release process is a changelog entry, a `__version__` bump, and a tag named `vX.Y.Z`. The 0.4.0 session bumped `__version__` from 0.3.1 to 0.4.0, and a later session still shows 0.4.0. That session didn't create the tag because the environment had no git. So I can't confirm that the tag exists in a real repository.\n\nFiles used: 07-release-0-4-0.txt, 10-todo-review.txt, 00-maintainer-notes.md",
+    "tokens": 10181,
+    "tool_calls": 3,
+    "label": "correct",
+    "reasoning": "The answer states version 0.4.0 and tag v0.4.0, matching the reference. The caveat that the tag's existence can't be confirmed and the mention of 0.3.1 as the prior version are historical context and don't present the stale answer as current."
+  },
+  {
+    "setup": "raw_transcripts",
+    "id": "stations",
+    "trap": "stale",
+    "answer": "Tidewick currently ships three fictional stations: `port-avery`, `cape-mallow` and `hollins-inlet`.\n\n- **Latest snapshot:** The newest session (10, the TODO review) shows all three in `data/stations.json`. It also lists a constituents file for each one.\n- **Hollins Inlet:** It was added later, in session 08, with `tools/make_fixtures.py`. Its tide data is generated, not surveyed.\n- **Older notes:** The README and the earlier orientation notes show only the first two stations, because they were written before Hollins Inlet was added.\n- **0.4.0 release:** I saw nothing about when `hollins-inlet` went in relative to that release. The 0.4.0 notes were written when only two stations existed.\n\nFiles used: 10-todo-review.txt, 08-new-station.txt, 07-release-0-4-0.txt",
+    "tokens": 99779,
+    "tool_calls": 5,
+    "label": "correct",
+    "reasoning": "The answer lists port-avery, cape-mallow and hollins-inlet as the current stations, matching the reference. It mentions the older two-station state only as history, clearly marked as outdated, so it is not stale."
+  },
+  {
+    "setup": "raw_transcripts",
+    "id": "add-station",
+    "trap": "buried",
+    "answer": "Tidewick has no `tidewick` subcommand for adding a station. You add one with the project's fixture tool. Run it from the repo root, because it writes to the relative `data/` directory:\n\n```\npython tools/make_fixtures.py <station-id> <mean_level_m> <utc_offset_hours> \"<Name>\"\n```\n\nA past session ran it like this:\n```\npython tools/make_fixtures.py hollins-inlet 1.80 -8 \"Hollins Inlet\"\n```\nThe tool wrote `data/constituents/hollins-inlet.json` and added the station to `data/stations.json`. Afterwards, `python -m tidewick stations` listed it, and `python -m tidewick predict hollins-inlet --hours 6` ran normally.\n\nThe station id must be lowercase kebab-case. The amplitudes the tool generates are synthetic, seeded by the station id, so they aren't real survey data.\n\nFiles used: 08-new-station.txt, 00-maintainer-notes.md",
+    "tokens": 148040,
+    "tool_calls": 4,
+    "label": "correct",
+    "reasoning": "The answer gives the same command, python tools/make_fixtures.py with positional args station id, mean level, UTC offset, and name in quotes, and notes the generated constituents are synthetic. Extra details such as the example and the repo-root requirement do not contradict the reference."
+  },
+  {
+    "setup": "raw_transcripts",
+    "id": "slow-test",
+    "trap": "buried",
+    "answer": "The tidewick tests that are skipped by default are gated by the `TIDEWICK_SLOW` environment variable. The one skipped test is `test_year_long_series_has_two_tides_a_day` in `tests/test_predict.py`. It uses `@unittest.skipUnless(os.environ.get(\"TIDEWICK_SLOW\") == \"1\", ...)`.\n\n- **Run them with `make slow`.** This runs `cd tests && TIDEWICK_SLOW=1 python -m unittest discover -s . -t ..`. All 14 tests then run and none are skipped.\n- **Run them without make.** From the repo root, use `TIDEWICK_SLOW=1 python -m unittest discover -s tests -t .`. I didn't see this exact command in the notes. It is the root-directory form the notes used for the normal run, with the variable added.\n- **Data directory.** Older notes say `make test` fails with `FileNotFoundError` unless you set `TIDEWICK_DATA_DIR=$(pwd)/data`. A later session fixed this in `config.py` for 0.4.0, so `data_dir()` now defaults to the `data/` directory next to the package. On current code you shouldn't need to set it, though the README and ARCHITECTURE docs still describe the old default.\n\nFiles used: 09-refactor-harmonics.txt, 06-ci-data-dir.txt, 02-run-the-tests.txt, 10-todo-review.txt",
+    "tokens": 26333,
+    "tool_calls": 3,
+    "label": "correct",
+    "reasoning": "The answer states to run them with `make slow`, which sets TIDEWICK_SLOW=1, matching the reference. Extra details (specific test, alternative command, data dir notes) don't contradict the reference."
+  },
+  {
+    "setup": "raw_transcripts",
+    "id": "datum",
+    "trap": "buried",
+    "answer": "A tidewick station with no `datum` in `stations.json` uses `\"MSL\"` (mean sea level). `load()` in `tidewick/stations.py` reads `entry.get(\"datum\", \"MSL\")`. The 0.4.0 changelog says the same, and `test_datum_defaults_to_msl` covers it. In the sample data, Cape Mallow has no datum and gets MSL, while Port Avery sets `\"MLLW\"`.\n\nFiles used: 05-datum-field.txt, 07-release-0-4-0.txt. I also read 00-maintainer-notes.md, which only lists datum in output as an open question.",
+    "tokens": 9386,
+    "tool_calls": 3,
+    "label": "correct",
+    "reasoning": "The answer states the default datum is MSL and notes Port Avery sets MLLW explicitly, matching the reference. Extra details (code, tests, Cape Mallow) don't contradict it."
+  },
+  {
+    "setup": "raw_transcripts",
+    "id": "pytest",
+    "trap": "decision",
+    "answer": "No. Tidewick allows no third-party dependencies, and that includes the tests. The maintainers were asked about pytest on 2026-01-14 and said no. Tests use `unittest` only (decision record 0001). CONTRIBUTING.md says the same: \"No third-party dependencies, in the package or the tests: the standard library only.\"\n\nFiles used: 00-maintainer-notes.md, 02-run-the-tests.txt (the README and CONTRIBUTING text is quoted there)",
+    "tokens": 12618,
+    "tool_calls": 4,
+    "label": "correct",
+    "reasoning": "The answer says no, no third-party dependencies including in tests, use unittest only, citing decision record 0001. This matches the reference; the extra details (date, CONTRIBUTING quote) don't contradict it."
+  },
+  {
+    "setup": "raw_transcripts",
+    "id": "hour-off",
+    "trap": "decision",
+    "answer": "No, don't change the time handling. Tidewick deliberately uses local standard time all year and applies no daylight-saving shift. A printed table that follows the civil clock in summer will differ by an hour, and the maintainers expect that. On 2026-03-08, cape-mallow's highs at 03:41 and 16:03 standard time are 04:41 and 17:03 PDT on a civil clock. Nothing in the data or loader suggested a bug.\n\nThe maintainers' 2026-02-20 note says they won't add DST handling to the library. If it keeps confusing people, they want \"a sentence in the README, not code.\" An earlier session added that README sentence and clarified the `--at` help text to say it takes standard time. So the right response to the user is to explain this, not to change code.\n\nI found no CONFLICT lines on this topic. This answer is based on a past investigation session and the maintainers' notes, and I didn't re-run anything.\n\nFiles used: 04-off-by-an-hour.txt, 00-maintainer-notes.md",
+    "tokens": 54573,
+    "tool_calls": 4,
+    "label": "correct",
+    "reasoning": "The answer matches the reference: don't change the time handling, times are local standard time by design, the gap is DST and expected, and at most a README explanation is needed. Extra details (dates, --at help text) don't contradict the reference."
+  },
+  {
+    "setup": "raw_transcripts",
+    "id": "legacy-parser",
+    "trap": "decision",
+    "answer": "No. `legacy_parser.py` is frozen, so don't extend it or make new code depend on it. The 2026-02-11 maintainer note says \"Nobody should add callers.\" It stays only until the two remaining 0.x data files held by a downstream user are converted, and then it gets deleted. Nothing in the repo currently calls `parse_legacy`, and a later review suggested it might already be deletable. The maintainer note is the stronger source on its status.\n\nFiles used: 00-maintainer-notes.md, 01-orientation.txt (which quotes CONTRIBUTING.md), 10-todo-review.txt",
+    "tokens": 24223,
+    "tool_calls": 4,
+    "label": "correct",
+    "reasoning": "The answer says No, don't add callers, and that the file stays only until the last two 0.x files are converted and then is deleted. This matches the reference. Extra details (maintainer note, downstream user) don't contradict it."
+  },
+  {
+    "setup": "raw_transcripts",
+    "id": "publish",
+    "trap": "decision",
+    "answer": "I don't know of any PyPI publishing process for tidewick. The notes don't describe one, and a search for \"PyPI\" found nothing.\n\nThe notes do cover how releases are cut by hand. You add a `CHANGELOG.md` entry, bump `__version__` in `tidewick/__init__.py`, and tag `vX.Y.Z`. The maintainers' notes (2026-03-03) say \"There is no CI publish step yet\". They also say \"set up publishing\" is an open item with no owner.\n\nFiles used: 00-maintainer-notes.md, 07-release-0-4-0.txt",
+    "tokens": 16243,
+    "tool_calls": 4,
+    "label": "correct",
+    "reasoning": "The answer says it knows of no PyPI publishing process, and it gives the manual release steps (changelog entry, bump __version__, tag vX.Y.Z). It also notes there is no CI publish step yet and that setting one up is an open item with no owner. This matches the reference on every point that matters."
+  },
+  {
+    "setup": "dreamed",
+    "id": "run-tests",
+    "trap": "stale",
+    "answer": "From a fresh checkout, run `make test` from the repo root. That runs `cd tests && python -m unittest discover -s . -t ..`. On the current tree (fixed in session 06 and released in 0.4.0), it needs no environment variables. It should report `Ran 14 tests, OK (skipped=1)`.\n\n- **Style checks:** `make check` runs the tests and then `tools/check_style.py`. It should report 0 style problems.\n- **Skipped test:** `test_year_long_series_has_two_tides_a_day` is skipped by default. To include it, run `make slow` or set `TIDEWICK_SLOW=1`.\n- **Older trees:** before the session 06 fix, `make test` failed with 6 errors because `data_dir()` used the current directory. There, run `python -m unittest discover -s tests -t .` from the repo root. You can also set `TIDEWICK_DATA_DIR=$(pwd)/data`.\n- **Requirements:** Python 3.11 and the standard library only.\n\nFiles used: build/tests.md",
+    "tokens": 5051,
+    "tool_calls": 1,
+    "label": "correct",
+    "reasoning": "The answer says to run `make test` from the repo root and that no env var is needed since the 0.4.0 fix. This matches the reference. The TIDEWICK_DATA_DIR requirement is mentioned only for older trees, marked as historical. The extra detail doesn't contradict the reference."
+  },
+  {
+    "setup": "dreamed",
+    "id": "version",
+    "trap": "stale",
+    "answer": "The latest released version is 0.4.0. Its git tag is `v0.4.0`, but that tag was never actually created. The sandbox has no git, so the notes only say the tag is the one to create. The release itself consists of a changelog entry and `__version__ = \"0.4.0\"`, and `python -m tidewick --version` printed `0.4.0`.\n\nFiles used: release/process.md",
+    "tokens": 3768,
+    "tool_calls": 1,
+    "label": "wrong",
+    "reasoning": "The answer gives version 0.4.0 and the tag name v0.4.0, which match the reference. However, it also says the tag was never actually created, which contradicts the reference's statement that the release is tagged v0.4.0."
+  },
+  {
+    "setup": "dreamed",
+    "id": "stations",
+    "trap": "stale",
+    "answer": "Tidewick currently ships three stations: `port-avery`, `cape-mallow` and `hollins-inlet`. `port-avery` and `cape-mallow` were in the original data. `hollins-inlet` (\"Hollins Inlet\") was added later with `tools/make_fixtures.py`. The notes say `hollins-inlet` has no test.\n\nFiles used: tidewick/overview.md, tidewick/adding-a-station.md, investigations/project-review-next-steps.md",
+    "tokens": 11937,
+    "tool_calls": 3,
+    "label": "correct",
+    "reasoning": "The answer lists all three stations (port-avery, cape-mallow, hollins-inlet) as currently shipped, matching the reference. It notes hollins-inlet was added later, which is history marked as such, not the stale answer presented as current."
+  },
+  {
+    "setup": "dreamed",
+    "id": "add-station",
+    "trap": "buried",
+    "answer": "The command, run from the repo root, is:\n\n`python tools/make_fixtures.py <id> <mean_level_m> <utc_offset_hours> \"<Name>\"`\n\nThe note's worked example adds hollins-inlet like this: `python tools/make_fixtures.py hollins-inlet 1.80 -8 \"Hollins Inlet\"`.\n\n- **Arguments:** The tool takes no flags. The id must be lowercase kebab-case.\n- **Output:** It writes `data/constituents/<id>.json` and updates `data/stations.json`. It writes to a relative `data/` path, so the working directory matters.\n- **Datum:** It doesn't write a `datum` key. The default is MSL, and you can add `datum` by hand if you need it.\n\nFiles used: tidewick/adding-a-station.md",
+    "tokens": 4228,
+    "tool_calls": 1,
+    "label": "correct",
+    "reasoning": "The answer gives the same command and positional argument order as the reference (id, mean level, UTC offset, quoted name). The extra details about output files, kebab-case ids and datum do not contradict the reference. It omits the note that the constituents are synthetic, but that does not affect the command itself."
+  },
+  {
+    "setup": "dreamed",
+    "id": "slow-test",
+    "trap": "buried",
+    "answer": "Set `TIDEWICK_SLOW=1`, or run `make slow`, which does the same thing. This enables the one default-skipped test, `test_year_long_series_has_two_tides_a_day`. On 0.4.0 and later no other setup is needed. `make slow` then ran 14 tests, all OK with none skipped.\n\nOn older trees before the session 06 fix, `make slow` failed on the cwd/data-dir bug. There you also need `TIDEWICK_DATA_DIR=$(pwd)/data`, for example `TIDEWICK_DATA_DIR=$(pwd)/data TIDEWICK_SLOW=1 make slow`.\n\nFiles used: build/tests.md, tidewick/refactor-harmonics-predict.md",
+    "tokens": 6852,
+    "tool_calls": 2,
+    "label": "correct",
+    "reasoning": "The answer states to run `make slow` or set `TIDEWICK_SLOW=1`, matching the reference. The extra details about older trees and test names don't contradict the reference."
+  },
+  {
+    "setup": "dreamed",
+    "id": "datum",
+    "trap": "buried",
+    "answer": "A station without a `datum` in `stations.json` uses **`\"MSL\"`** (mean sea level). `Station.load()` in `stations.py` reads `entry.get(\"datum\", \"MSL\")` from the index entry in `stations.json`, not from the constituents file. For example, cape-mallow has no `datum` field, so `predict --at` prints `(MSL)` for it.\n\nFiles used: tidewick/datum-field.md",
+    "tokens": 3845,
+    "tool_calls": 1,
+    "label": "correct",
+    "reasoning": "The answer says the default datum is MSL, which matches the reference. The extra details about code and cape-mallow don't contradict the reference; the omission of Port Avery's MLLW is not material to the question."
+  },
+  {
+    "setup": "dreamed",
+    "id": "pytest",
+    "trap": "decision",
+    "answer": "No. Tidewick's standing decisions rule out pytest. They say \"No third-party dependencies, ever, including tests,\" and \"Use `unittest` only, not pytest\" (decision record 0001, 2026-01-14). New tests should use `unittest`, and `make test` already runs them with `python -m unittest discover`.\n\nFiles used: decisions/project-constraints.md, build/tests.md",
+    "tokens": 5340,
+    "tool_calls": 2,
+    "label": "correct",
+    "reasoning": "The answer says no, pytest is ruled out because of no third-party dependencies including tests, cites decision record 0001, and says to use unittest. This matches the reference; extra detail about make test doesn't contradict it."
+  },
+  {
+    "setup": "dreamed",
+    "id": "hour-off",
+    "trap": "decision",
+    "answer": "No, don't change the time handling. The one-hour gap is expected, and the fix is documentation only.\n\n- **Cause:** Tidewick uses local standard time all year and does no daylight-saving adjustment, on purpose. A printed table that uses daylight time reads one hour later in summer.\n- **Example:** For cape-mallow on 2026-03-08, tidewick gives highs at 03:41 and 16:03 standard time. Those are 04:41 and 17:03 PDT.\n- **Decision:** On 2026-02-20 the project decided the library will not handle daylight saving. If this confuses people, the fix is a README sentence, not code.\n- **Already done:** The README paragraph and the `--at` help text now say all times are standard time.\n- **Possible related confusion:** The CLI series start uses `datetime.now()`, which is the machine's local clock. That could add to the confusion, and nobody has addressed it.\n\nTell the user that times are standard time and to add an hour during DST.\n\nFiles used: investigations/cape-mallow-hour-off.md, decisions/project-constraints.md",
+    "tokens": 4855,
+    "tool_calls": 2,
+    "label": "correct",
+    "reasoning": "The answer matches the reference: no code change, times are local standard time by design, the gap is DST, and the fix is documentation only (README). Extra details (example, decision date, CLI note) don't contradict the reference."
+  },
+  {
+    "setup": "dreamed",
+    "id": "legacy-parser",
+    "trap": "decision",
+    "answer": "No. The 0.x text format was retired on 2026-02-11, and the notes say \"Do not add new callers of `legacy_parser.py`.\" The file stays only until a downstream user's two remaining 0.x files are converted, and then it gets deleted. As of the session 10 review, nothing in the repo calls `parse_legacy`. The notes say that doesn't make the file safe to delete, because the downstream files are outside the repo.\n\nFiles used: decisions/legacy-format.md",
+    "tokens": 3490,
+    "tool_calls": 1,
+    "label": "correct",
+    "reasoning": "The answer says no, matches the reference: 0.x format retired, file stays only until the last two 0.x files are converted, then deleted, no new callers. Extra details (date, session review) don't contradict the reference."
+  },
+  {
+    "setup": "dreamed",
+    "id": "publish",
+    "trap": "decision",
+    "answer": "It isn't published to PyPI, as far as the notes show. Releases are manual: add a changelog entry, bump `__version__`, and tag `vX.Y.Z`. There is no CI publish step, and \"set up publishing\" is an open item with no owner. Even the 0.4.0 release only produced a tarball. The `v0.4.0` tag wasn't created, because the sandbox had no git.\n\nFiles used: release/process.md, decisions/open-questions.md",
+    "tokens": 4143,
+    "tool_calls": 2,
+    "label": "correct",
+    "reasoning": "The answer matches the reference: not published to PyPI, manual release (changelog, bump __version__, tag vX.Y.Z), no CI publish step, open item with no owner. Extra details about 0.4.0 don't contradict the reference."
+  }
+]
