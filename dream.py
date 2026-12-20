@@ -8,6 +8,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from src.evaluation import format_summary, load_questions, run_eval, summarize
 from src.safety import scan_for_secrets
 from src.snapshots import MemorySnapshots
 from src.transcripts import CookbookTranscriptLoader, Transcript
@@ -49,10 +50,20 @@ def load_transcripts() -> list[Transcript]:
     return CookbookTranscriptLoader(TRANSCRIPTS_DIR).load()
 
 
+def regressed(score: dict, baseline: dict, tolerance: int) -> bool:
+    """Worse than last accepted night: fewer correct answers, or more stale ones."""
+    return (score["correct"] < baseline["correct"] - tolerance
+            or score["stale"] > baseline["stale"] + tolerance)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--max-new", type=int, help="process at most N new sessions, oldest first")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--gate", action="store_true",
+                        help="run the eval on the new memory and roll back if it scores worse than last time")
+    parser.add_argument("--tolerance", type=int, default=0,
+                        help="how many extra misses the gate accepts (the eval is a bit noisy)")
     args = parser.parse_args()
 
     load_dotenv(ROOT / ".env")  # cron has no shell env, so no ANTHROPIC_API_KEY unless we load it
@@ -92,7 +103,25 @@ def main() -> None:
         snaps.restore(before, "secret scan failed")
         sys.exit(1)
 
-    sha = snaps.snapshot(f"dream: {len(ok)} session(s), {ok[0]} .. {ok[-1]}")
+    label = f"{len(ok)} session(s), {ok[0]} .. {ok[-1]}"
+
+    # eval gate: memory must answer the fixed questions at least as well as last night
+    if args.gate:
+        score = summarize(run_eval("dreamed", str(MEMORY_DIR), load_questions()))
+        baseline = state.get("last_eval")
+        print(f"eval:     {format_summary(score)}  missed {score['missed']}")
+        if baseline:
+            print(f"baseline: {format_summary(baseline)}  missed {baseline['missed']}")
+        if baseline and regressed(score, baseline, args.tolerance):
+            # keep the bad memory in history so you can diff it, then roll back
+            rejected = snaps.snapshot(f"REJECTED dream: {label}") or before
+            snaps.restore(before, f"eval gate rejected {rejected}")
+            print(f"eval gate failed: rolled back to {before}. Inspect with:\n"
+                  f"  git --git-dir=data/memory.git diff {before} {rejected}")
+            sys.exit(1)
+        state["last_eval"] = score
+
+    sha = snaps.snapshot(f"dream: {label}")
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     state["processed"].update({sid: now for sid in ok})
     save_state(state)

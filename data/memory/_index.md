@@ -1,14 +1,15 @@
-- [[build/tests]] — how to run tidewick tests and checks (`make test` cwd failure and its fix in config.py, working commands, counts, peak-finding recipe, conflicting reports).
-- [[conventions/contributing]] — contribution rules from CONTRIBUTING.md and enforced style checks.
-- [[conventions/station-ids]] — station ids are lowercase kebab-case and double as file names.
-- [[conventions/time-handling]] — times are local standard time with no DST by decision, including the cape-mallow 2026-03-08 case study.
-- [[decisions/legacy-parser]] — the 0.x text format is retired and legacy_parser.py is slated for deletion.
-- [[decisions/python-and-dependencies]] — Python 3.11 floor and the no-third-party-dependencies rule.
-- [[open-questions]] — undecided tidewick items (CI publishing, stale data-dir docs, proposed next steps; datum-in-output now implemented for --at).
-- [[project/adding-a-station]] — exact make_fixtures command to add a station (hollins-inlet), generated output quirks, verification.
-- [[project/datum-field]] — optional station `datum` (default MSL), Station field, shown in `predict --at` output.
-- [[project/refactor-harmonics-predict]] — behaviour-preserving readability refactor of harmonics/predict, verification and constraints.
-- [[project/review-and-next-steps]] — read-only review: stale docs (data-dir default), CLI traceback gaps, untested config, proposed top-5 next steps.
-- [[project/tidewick-overview]] — tidewick layout, data dir config, prediction model, CLI details, tools and ADRs.
-- [[project/units-option]] — how the `--units m|ft` option was added and its test pitfalls.
-- [[release/process]] — manual releases: changelog, version bump, tag; 0.4.0 release record; no CI publishing yet.
+- [[build/tests]] — How to run the tidewick tests: the `make test` cwd bug was fixed in config.py (06-ci-data-dir), with workarounds for older checkouts and the pristine tarball.
+- [[decisions/legacy-parser]] — The 0.x format is retired; legacy_parser.py gets no new callers and is deleted once a downstream user's files are converted.
+- [[decisions/no-dependencies]] — No third-party dependencies, tests use unittest only (record 0001; decision date is a flagged conflict).
+- [[decisions/open-questions]] — Undecided: publishing setup (the datum question is resolved).
+- [[decisions/python-version]] — Python 3.11 is the minimum through at least 2026; no 3.12 features.
+- [[decisions/station-ids]] — Station ids are lowercase kebab-case and double as file names.
+- [[decisions/time-handling]] — Local standard time year-round with no DST handling, plus the cape-mallow 2026-03-08 "hour off" case study.
+- [[features/datum-field]] — Optional station `datum` (default MSL), on Station and shown in `predict --at`.
+- [[features/units-option]] — The `predict --units m|ft` implementation, tests and pitfalls.
+- [[process/adding-a-station]] — Verified make_fixtures.py command for adding a station (hollins-inlet), its quirks and confirmation steps.
+- [[process/releases]] — Manual release steps and the 0.4.0 release record (2026-10-21, tag v0.4.0); no CI publishing.
+- [[project/conventions]] — CONTRIBUTING rules: style checks, commits, releases, adding stations with make_fixtures.
+- [[project/harmonics-predict-refactor]] — The 2026-10-21 readability refactor of harmonics.py/predict.py and its verification.
+- [[project/review-and-next-steps]] — The 2026-10-21 review of 0.4.0: stale docs, CLI traceback and test gaps, proposed next steps.
+- [[project/tidewick-overview]] — tidewick repo layout, conventions and constraints.
