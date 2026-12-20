@@ -1,0 +1,67 @@
+[
+  {
+    "setup": "fixed",
+    "seconds": 148,
+    "dream_tokens": {
+      "claude-sonnet-5-5": {
+        "input": 1625691,
+        "output": 57160
+      }
+    },
+    "failed": [],
+    "files": 14,
+    "plan": null,
+    "snapshot": "08fd3d7",
+    "eval": {
+      "correct": 9,
+      "stale": 0,
+      "wrong": 1,
+      "dont_know": 0,
+      "error": 0,
+      "total": 10,
+      "tokens": 46388,
+      "missed": [
+        "version"
+      ]
+    }
+  },
+  {
+    "setup": "agentic",
+    "seconds": 192,
+    "dream_tokens": {
+      "claude-sonnet-5-5": {
+        "input": 1171051,
+        "output": 34020
+      }
+    },
+    "failed": [],
+    "files": 10,
+    "plan": [
+      "analyze 00-maintainer-notes",
+      "analyze 01-orientation",
+      "analyze 04-off-by-an-hour",
+      "analyze 03-units-flag",
+      "analyze 02-run-the-tests",
+      "analyze 05-datum-field",
+      "analyze 06-ci-data-dir",
+      "analyze 07-release-0-4-0",
+      "analyze 08-new-station",
+      "analyze 09-refactor-harmonics",
+      "analyze 10-todo-review",
+      "organize"
+    ],
+    "snapshot": "2675cf5",
+    "eval": {
+      "correct": 9,
+      "stale": 0,
+      "wrong": 1,
+      "dont_know": 0,
+      "error": 0,
+      "total": 10,
+      "tokens": 51217,
+      "missed": [
+        "version"
+      ]
+    }
+  }
+]

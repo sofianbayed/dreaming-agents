@@ -12,7 +12,7 @@ from src.evaluation import format_summary, load_questions, run_eval, summarize
 from src.safety import scan_for_secrets
 from src.snapshots import MemorySnapshots
 from src.transcripts import CookbookTranscriptLoader, Transcript
-from src.workflow import Workflow
+from src.workflows import AgenticWorkflow, Workflow
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -60,6 +60,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--max-new", type=int, help="process at most N new sessions, oldest first")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--lead", choices=["fixed", "agentic"], default="fixed",
+                        help="fixed: code plans the run; agentic: a lead agent plans it")
     parser.add_argument("--gate", action="store_true",
                         help="run the eval on the new memory and roll back if it scores worse than last time")
     parser.add_argument("--tolerance", type=int, default=0,
@@ -86,7 +88,15 @@ def main() -> None:
     snaps.snapshot("manual edits since last dream") # making sure we record any manual edits that could have been made before we run the workflow
     before = snaps.head()
 
-    result = Workflow(memory_dir=str(MEMORY_DIR), max_concurrency=5).run(new)
+    if args.lead == "agentic":
+        workflow = AgenticWorkflow(memory_dir=str(MEMORY_DIR))
+    else:
+        workflow = Workflow(memory_dir=str(MEMORY_DIR), max_concurrency=5)
+    result = workflow.run(new)
+    if args.lead == "agentic":
+        print(f"lead plan: {result['plan']}")
+        if result["organizer_forced"]:
+            print("lead stopped before organizing; organizer ran as a safety net")
 
     failed = set(result["failed"])
     ok = [t.id for t in new if t.id not in failed]
@@ -103,7 +113,7 @@ def main() -> None:
         snaps.restore(before, "secret scan failed")
         sys.exit(1)
 
-    label = f"{len(ok)} session(s), {ok[0]} .. {ok[-1]}"
+    label = f"{len(ok)} session(s), {ok[0]} .. {ok[-1]} ({args.lead} lead)"
 
     # eval gate: memory must answer the fixed questions at least as well as last night
     if args.gate:

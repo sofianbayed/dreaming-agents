@@ -1,15 +1,9 @@
-- [[build/tests]] — How to run the tidewick tests: the `make test` cwd bug was fixed in config.py (06-ci-data-dir), with workarounds for older checkouts and the pristine tarball.
-- [[decisions/legacy-parser]] — The 0.x format is retired; legacy_parser.py gets no new callers and is deleted once a downstream user's files are converted.
-- [[decisions/no-dependencies]] — No third-party dependencies, tests use unittest only (record 0001; decision date is a flagged conflict).
-- [[decisions/open-questions]] — Undecided: publishing setup (the datum question is resolved).
-- [[decisions/python-version]] — Python 3.11 is the minimum through at least 2026; no 3.12 features.
-- [[decisions/station-ids]] — Station ids are lowercase kebab-case and double as file names.
-- [[decisions/time-handling]] — Local standard time year-round with no DST handling, plus the cape-mallow 2026-03-08 "hour off" case study.
-- [[features/datum-field]] — Optional station `datum` (default MSL), on Station and shown in `predict --at`.
-- [[features/units-option]] — The `predict --units m|ft` implementation, tests and pitfalls.
-- [[process/adding-a-station]] — Verified make_fixtures.py command for adding a station (hollins-inlet), its quirks and confirmation steps.
-- [[process/releases]] — Manual release steps and the 0.4.0 release record (2026-10-21, tag v0.4.0); no CI publishing.
-- [[project/conventions]] — CONTRIBUTING rules: style checks, commits, releases, adding stations with make_fixtures.
-- [[project/harmonics-predict-refactor]] — The 2026-10-21 readability refactor of harmonics.py/predict.py and its verification.
-- [[project/review-and-next-steps]] — The 2026-10-21 review of 0.4.0: stale docs, CLI traceback and test gaps, proposed next steps.
-- [[project/tidewick-overview]] — tidewick repo layout, conventions and constraints.
+- [[decisions/python-and-dependencies]] — Python 3.11 minimum; no third-party deps, unittest only.
+- [[decisions/legacy-parser]] — 0.x format retired; legacy_parser.py to be deleted, no new callers.
+- [[decisions/time-handling]] — Local standard time only, no DST handling; the cape-mallow "hour off" report was expected behaviour, fixed with docs wording.
+- [[decisions/open-questions]] — Undecided: CI publishing, unused utc_offset_hours, legacy_parser deletion (datum question resolved 2026-10-21).
+- [[release/process]] — Manual release steps (tag vX.Y.Z); 0.4.0 changelog/version done 2026-10-21, tag v0.4.0 not created; no CI publishing.
+- [[project/overview]] — what tidewick is, module layout, data format, CLI usage, the data-dir config, the optional station datum field, and the 2026-10-21 review findings (stale docs, CLI tracebacks, test gaps).
+- [[project/conventions]] — contributing rules: stdlib only, style limits, commits, releases, the frozen legacy parser, and the kebab-case station id convention.
+- [[build/tests]] — make targets, the `make test` cwd failure (fixed in config.py, 06-ci-data-dir) with old workarounds, and the style check.
+- [[build/add-station]] — verified recipe and caveats for adding a station with tools/make_fixtures.py (hollins-inlet).
