@@ -1,17 +1,107 @@
-import shutil
+import argparse
+import fcntl
+import json
+import os
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
 from dotenv import load_dotenv
 
-from src.transcripts import CookbookTranscriptLoader
+from src.safety import scan_for_secrets
+from src.snapshots import MemorySnapshots
+from src.transcripts import CookbookTranscriptLoader, Transcript
 from src.workflow import Workflow
 
-load_dotenv()
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "data"
+MEMORY_DIR = DATA / "memory"
+TRANSCRIPTS_DIR = DATA / "cookbook" / "transcripts"
+STATE_FILE = DATA / "dream_state.json"
+LOCK_FILE = DATA / "dream.lock"
 
-shutil.rmtree("data/memory", ignore_errors=True)  # start from an empty memory
 
-transcripts = CookbookTranscriptLoader("data/cookbook/transcripts").load()
-workflow = Workflow(max_concurrency=4)
+def acquire_lock():
+    """One dream at a time (cron + a manual run would race on memory).
+    flock is released by the OS even if we crash, unlike a plain lockfile."""
+    lock = open(LOCK_FILE, "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        sys.exit("Another dream run is in progress.")
+    return lock
 
-report = workflow.run(transcripts)
 
-print(f"Analyzed {report['analyzed']}, failed: {report['failed'] or 'none'}")
-print(report["organizer"])
+def load_state() -> dict:
+    if STATE_FILE.exists():
+        return json.loads(STATE_FILE.read_text())
+    return {"processed": {}}
+
+
+def save_state(state: dict) -> None:
+    tmp = STATE_FILE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(state, indent=2))
+    os.replace(tmp, STATE_FILE)
+
+
+def load_transcripts() -> list[Transcript]:
+    """All transcripts, oldest first (the loader sorts by created_at)."""
+    return CookbookTranscriptLoader(TRANSCRIPTS_DIR).load()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--max-new", type=int, help="process at most N new sessions, oldest first")
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+
+    load_dotenv(ROOT / ".env")  # cron has no shell env, so no ANTHROPIC_API_KEY unless we load it
+    _lock = acquire_lock()
+
+    state = load_state()
+    transcripts = load_transcripts()
+    new = [t for t in transcripts if t.id not in state["processed"]]
+    if args.max_new:
+        new = new[: args.max_new]
+    if not new:
+        print("Nothing new to dream about.")
+        return
+    print(f"{len(new)} new session(s): {[t.id for t in new]}")
+    if args.dry_run:
+        return
+
+    snaps = MemorySnapshots(MEMORY_DIR)
+    snaps.init()
+    snaps.snapshot("manual edits since last dream") # making sure we record any manual edits that could have been made before we run the workflow
+    before = snaps.head()
+
+    result = Workflow(memory_dir=str(MEMORY_DIR), max_concurrency=5).run(new)
+
+    failed = set(result["failed"])
+    ok = [t.id for t in new if t.id not in failed]
+    # restore only if every analyzer failed; failed sessions are retried next run
+    if not ok:
+        print(snaps.restore(before, "every analyzer failed"))
+        sys.exit(1)
+
+    # restore if leaks are found, so we don't leave secrets in memory
+    leaks = scan_for_secrets(MEMORY_DIR)
+    if leaks:
+        for path, kind in leaks:
+            print(f"possible {kind} in {path}")
+        snaps.restore(before, "secret scan failed")
+        sys.exit(1)
+
+    sha = snaps.snapshot(f"dream: {len(ok)} session(s), {ok[0]} .. {ok[-1]}")
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    state["processed"].update({sid: now for sid in ok})
+    save_state(state)
+
+    print(f"snapshot {sha} (was {before})")
+    print(snaps.diff_stat(before))
+    if failed:
+        print(f"will retry next run: {sorted(failed)}")
+
+
+if __name__ == "__main__":
+    main()

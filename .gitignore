@@ -1,2 +1,5 @@
 .env
 .venv
+data/memory.git/
+data/dream.lock
+data/logs/
