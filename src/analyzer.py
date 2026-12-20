@@ -30,8 +30,11 @@ class AnalyzerAgent:
                 for r in results]
 
     def _input(self, transcript: Transcript) -> dict:
+        created = transcript.created_at.strftime("%Y-%m-%d %H:%M") if transcript.created_at else "undated"
         message = (
-            f"Transcript {transcript.id}: {transcript.title}\n\n"
+            f"Transcript {transcript.id}: {transcript.title}\n"
+            f"Created: {created}\n"
+            f"Cite it in sources exactly as: {transcript.id} ({created})\n\n"
             f"<transcript>\n{transcript.text}\n</transcript>"
         )
         return {"messages": [{"role": "user", "content": message}]}
