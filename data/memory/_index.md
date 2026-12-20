@@ -1,0 +1,11 @@
+- [[decisions/project-constraints]] — Python 3.11 minimum, no dependencies/unittest only, kebab-case station ids, standard time only.
+- [[decisions/legacy-format]] — 0.x format retired; legacy_parser.py to be deleted only after downstream files are converted, no new callers.
+- [[decisions/open-questions]] — Datum-in-output question implemented for `predict --at`; utc_offset_hours purpose, CLI errors and unowned publishing remain open.
+- [[tidewick/overview]] — Layout, conventions, formula, modules, CLI usage, `--units` feature and make_fixtures side effects.
+- [[tidewick/datum-field]] — Optional per-station `datum` (default MSL): data, Station field, `predict --at` output, tests.
+- [[tidewick/adding-a-station]] — Exact `tools/make_fixtures.py` command to add a station (hollins-inlet), verification, quirks.
+- [[tidewick/refactor-harmonics-predict]] — Session 09 behaviour-preserving refactor of harmonics.py/predict.py and how it was verified.
+- [[build/tests]] — How to run tests/style checks, the cwd/data-dir bug and its session-06 fix, test-writing gotchas.
+- [[investigations/cape-mallow-hour-off]] — Hour discrepancy on 2026-03-08 is DST vs standard time by design; docs-only fix.
+- [[investigations/project-review-next-steps]] — 0.4.0 review: stale docs, CLI traceback gaps, untested config, prioritized next steps.
+- [[release/process]] — Manual release steps: changelog, bump __version__, tag vX.Y.Z; 0.4.0 release record and stale ARCHITECTURE doc note.

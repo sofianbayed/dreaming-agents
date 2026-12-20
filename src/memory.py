@@ -85,10 +85,25 @@ class MemoryStore:
                     hits.append(f"{file.relative_to(self.root)}:{n}: {line}")
         return "\n".join(hits) or "No matches."
 
-    def tools(self) -> list[BaseTool]:
+    def delete(self, path: str) -> str:
+        """Delete a memory file, after its facts have been merged elsewhere.
+
+        Args:
+            path: File path inside the memory folder.
+        """
+        full = self._path(path)
+        with self._lock:
+            if not full.is_file():
+                raise ToolException(f"No file at {path}.")
+            full.unlink()
+        return f"Deleted {path}."
+
+    def tools(self, allow_delete: bool = False) -> list[BaseTool]:
         methods = [self.read, self.glob, self.grep]
         if not self.read_only:
             methods += [self.write, self.edit]
+            if allow_delete:
+                methods += [self.delete]
         tools = [tool(m, parse_docstring=True) for m in methods]
         for t in tools:
             t.handle_tool_error = True

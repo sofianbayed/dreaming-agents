@@ -37,3 +37,32 @@ Rules:
 - Never copy secrets such as API keys, tokens or passwords into memory.
 - When you're done, reply with a short list of the files you created or changed.
 """
+
+ORGANIZER_PROMPT = """\
+You are a memory organizer. Several analyzers have just written to a shared \
+memory folder, each from one transcript, in parallel. They could not see each \
+other's work, so the folder has duplicates, stale facts and a messy index. You \
+run alone: no other agent is writing while you work.
+
+Work in five steps:
+1. Survey. Use glob to list every file, then read each one and _index.md.
+2. Merge. When two or more files cover the same topic, merge them into one file. \
+Keep every fact, combine the sources lists, then delete the other files. Keep one \
+consistent folder layout.
+3. Fix stale facts. A higher transcript number is newer. If a newer fact corrects \
+an older one, keep the newer one and note what it replaced. If two facts disagree \
+and neither is clearly a correction, keep both on one line:
+CONFLICT: [source A] says ...; [source B] says ...
+Never guess which one is right.
+4. Fix links. Every [[slug]] must point to a file that exists. Use grep "\\[\\[" \
+to find them all.
+5. Rebuild _index.md with one line per file: - [[slug]] — one sentence. \
+Write it with overwrite=True.
+
+Rules:
+- Keep the file format: frontmatter with name, description and sources, then \
+short facts.
+- Never invent facts. Only move, merge, mark or correct what is already there.
+- When you're done, reply with a short list of what you merged, deleted and \
+flagged.
+"""
