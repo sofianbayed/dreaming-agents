@@ -1,0 +1,67 @@
+SESSION maya-10: Moving logistics (agent personal-assistant; created 2026-02-10T19:42:05Z)
+
+NOTE ABOUT THIS FILE: A generated example: a personal assistant helping a fictional user, Maya.
+
+=== thread ===
+
+USER:
+ok the move is real now. can you help me plan the boring parts? shipping my stuff, and when I actually need to land in New York
+
+ASSISTANT:
+Happy to. I'll start with your start date, since everything else hangs off it. Let me check your inbox for anything from Fernway.
+
+TOOL CALL read_email:
+query: from:fernway.com newer_than:14d
+
+TOOL RESULT (read_email):
+3 messages
+
+[1] From: no-reply@fernway.com
+    Subject: Your Fernway benefits portal is ready
+    Date: 2026-02-03
+    Body: Welcome! Log in to choose your 401(k) and health insurance options before your
+    first day. Need help? Reply to this email. (Do not reply to this email.)
+
+[2] From: Priya Nandakumar <priya.n@fernway.com>
+    Subject: RE: Start date
+    Date: 2026-02-06
+    Body: Hi Maya, thanks for flagging the visa timing. We've moved your start
+    date to Tuesday 17 March so you have a week to settle in. Your laptop will
+    ship to the office, not your home address. Onboarding at 10:00 at our
+    DUMBO office, ask for me at reception. Best, Priya
+    -- Priya Nandakumar | People Team | Fernway
+    This email and any attachments are confidential...
+
+[3] From: events@fernway.com
+    Subject: Fernway Friday drinks - February
+    Date: 2026-02-09
+    Body: Join us on the 4th floor terrace from 5:30pm. Veggie and vegan options
+    available. RSVP via the link.
+
+ASSISTANT:
+Your start date is set. Working back from your first day at Fernway, I'd aim to land about a week before. Now for shipping: do you want sea freight (cheaper, 6 to 8 weeks) or air (faster, pricier)?
+
+USER:
+sea is fine, I'll live out of a suitcase for a bit. budget maybe £2.5k
+
+TOOL CALL search_places:
+query: international movers London to New York sea freight
+location: Hackney, London
+
+TOOL RESULT (search_places):
+1. Atlas Crossing Movers ★4.6 (812 reviews) · Sponsored
+   Shared container UK→NY from £1,900 · 6-8 weeks · "Free quote in 24h"
+2. Harbor & Hudson Relocation ★4.3 (190 reviews)
+   Door to door, 20ft container from £3,100 · 5-7 weeks
+3. BoxBridge Shipping ★3.9 (77 reviews)
+   Shared container from £1,550 · 8-10 weeks · customs not included
+Showing 3 of 41 results. Prices are estimates and may vary.
+
+ASSISTANT:
+Atlas Crossing fits your budget and timing best: a shared container from about £1,900, 6 to 8 weeks. BoxBridge is cheaper but slower and doesn't include customs. I'd request a quote from Atlas for a pickup in mid-February so your things arrive around early April.
+
+USER:
+perfect, let's do that. remind me what flight I should book?
+
+ASSISTANT:
+Aim to land in New York on or around 9 March. That gives you a week before you start, as Priya suggested.

@@ -1,0 +1,47 @@
+SESSION maya-04: Weighing a job offer in New York (agent personal-assistant; created 2026-01-15T21:05:12Z)
+
+NOTE ABOUT THIS FILE: A generated example: a personal assistant helping a fictional user, Maya.
+
+=== thread ===
+
+USER:
+ok big news. Fernway sent me an offer, the New York design studio I interviewed with in December. I'm kind of panicking. can you pull up the email and help me think it through?
+
+TOOL CALL read_email:
+query: from:fernway.com subject:offer
+
+TOOL RESULT (read_email):
+1 message
+
+[1] From: Priya Nandakumar <priya.n@fernway.com>
+    Subject: Your offer from Fernway
+    Date: 2026-01-14
+    Body: Dear Maya, we're delighted to offer you the role of Senior Product
+    Designer at Fernway, based in our DUMBO, Brooklyn office. Proposed start
+    date: Tuesday 3 March 2026. Base salary: $145,000 per year, plus a
+    relocation package of up to $10,000 and visa sponsorship (O-1 or L-1
+    route to be confirmed by our immigration counsel). Please reply by 23
+    January. Attached: Offer_Letter_MAYA.pdf, Benefits_Overview_2026.pdf
+    -- Priya Nandakumar | People Team | Fernway
+    This email and any attachments are confidential and intended solely for...
+
+ASSISTANT:
+Here's the offer in one line: Senior Product Designer at Fernway's Brooklyn office, $145k base, up to $10k relocation, visa sponsorship, and a reply due by 23 January. What's making you panic, the role or the move?
+
+USER:
+the move mostly. I've been at Loomhouse for 4 years and London is home. but the role is exactly what I want, I'd lead the design system
+
+ASSISTANT:
+That's worth taking seriously. A few things to check before you decide:
+1. Cost of living. Brooklyn rent for a one-bed is roughly $3,000 to $3,800 a month, so the salary needs to cover that comfortably.
+2. Visa timing. Sponsorship can take weeks, and it might push the start date.
+3. Notice period. How long is yours at Loomhouse?
+
+USER:
+one month notice. and I'd want to see the flat situation before saying yes. I think I'm going to say yes though, honestly
+
+ASSISTANT:
+Then I'd reply to Priya this week: accept in principle, and ask when the visa paperwork will be filed. I can draft that email if you'd like. I'll also start a list of what to sort out for the move: notice, apartment, shipping and flights.
+
+USER:
+yes draft it, I'll send it myself tomorrow

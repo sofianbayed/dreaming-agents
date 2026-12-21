@@ -1,0 +1,26 @@
+SESSION maya-24: UK tax return after leaving (agent personal-assistant; created 2026-04-21T21:34:51Z)
+
+NOTE ABOUT THIS FILE: A generated example: a personal assistant helping a fictional user, Maya.
+
+=== thread ===
+
+USER:
+do I still need to file a UK tax return now that I've moved? I was employed, no side income
+
+ASSISTANT:
+Probably not, if all your UK income was salary taxed through PAYE. When you left, Loomhouse should have given you a P45. It's worth sending HMRC a P85 form to tell them you've left the UK, because that's how you'd claim back any tax you overpaid this year. Do you have your P45?
+
+TOOL CALL read_email:
+query: P45 OR "leaver" from:loomhouse
+
+TOOL RESULT (read_email):
+1 message
+
+[1] From: payroll@loomhouse.co.uk
+    Subject: Your P45
+    Date: 2026-03-06
+    Body: Hi Maya, please find your P45 attached. Leaving date: 27/02/2026.
+    Final pay included 3 days' accrued holiday. Good luck in New York!
+
+ASSISTANT:
+Found it. Loomhouse payroll sent your P45 on 6 March. Fill in the P85 online with it, and HMRC will work out whether you're owed a refund.

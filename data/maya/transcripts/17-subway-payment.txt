@@ -1,0 +1,23 @@
+SESSION maya-17: Paying for the subway (agent personal-assistant; created 2026-03-16T08:02:47Z)
+
+NOTE ABOUT THIS FILE: A generated example: a personal assistant helping a fictional user, Maya.
+
+=== thread ===
+
+USER:
+first commute tomorrow. do I need to buy a metrocard or something?
+
+ASSISTANT:
+No card needed. New York's subway uses OMNY: you tap a contactless bank card or your phone at the turnstile. It's $2.90 a ride, and after 12 paid rides in 7 days (Monday to Sunday) the rest of that week is free.
+
+USER:
+nice. does my UK card work?
+
+ASSISTANT:
+Yes, any contactless card works, but your UK bank may add a foreign transaction fee of around 3% per tap. Use a card without foreign fees, or your US card once it arrives. Always tap the same card or phone, so the weekly free-ride cap counts.
+
+USER:
+ok. how long from my place to DUMBO?
+
+ASSISTANT:
+About 20 minutes on foot, or around 12 minutes on the train from Lafayette Av or Fulton St, with a short walk at the end. On a nice day, walking is often just as quick.

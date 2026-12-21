@@ -1,0 +1,25 @@
+SESSION maya-05: Leaving gift for a colleague (agent personal-assistant; created 2026-01-20T12:44:03Z)
+
+NOTE ABOUT THIS FILE: A generated example: a personal assistant helping a fictional user, Maya.
+
+=== thread ===
+
+USER:
+Tom from my team at Loomhouse is leaving on friday. we're chipping in for a gift, about £120 total. ideas? he's really into coffee and cycling
+
+TOOL CALL search_places:
+query: gift for coffee lover cyclist under 120 pounds
+location: London
+
+TOOL RESULT (search_places):
+1. Hand grinder, Comandante-style · £109 · Free delivery
+2. Rapha cycling cap + coffee subscription (3 months) · £84
+3. Bike-mounted coffee cup holder · £18 · ★3.2
+4. Specialty coffee tasting class for 1 · £65 · Shoreditch
+Prices from 4 shops. Delivery times vary.
+
+ASSISTANT:
+A good hand grinder (£109) is the kind of thing he'll use every morning and think of the team. If you'd rather mix both hobbies, the cycling cap plus a 3-month coffee subscription comes to £84 and leaves room for a card. I'd skip the cup holder, the reviews are poor.
+
+USER:
+grinder, done. thanks

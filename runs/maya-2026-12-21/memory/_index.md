@@ -1,0 +1,33 @@
+- [[career/loomhouse]] — Maya is leaving Loomhouse (London Product Designer role); last day Friday 27 February 2026; P45 issued 6 Mar 2026.
+- [[career/fernway-offer]] — Fernway (NYC) Senior Product Designer offer, accepted 2026-01-29; start Tue 17 Mar 2026 at the DUMBO office (moved from 3 Mar).
+- [[people/priya]] — Priya Nandakumar, Fernway People Team; sent offer, moved start to 17 Mar; 90-day check-in 1:1 on Wed 27 May 2026.
+- [[people/tom]] — Tom, Loomhouse colleague leaving on 2026-01-23; likes coffee and cycling.
+- [[people/ada]] — Ada, Maya's sister in London; birthday Sat 6 Jun 2026 (call reminder set); loves ceramics and matcha; met in Lisbon May 2026.
+- [[home/apartment-search]] — Fort Greene one-bedroom search (from 2026-02-24, budget up to $3,600); ended with a lease at Apt 3R, Adelphi St.
+- [[home/apartment-adelphi]] — Current home: Apt 3R, 212 Adelphi St, Fort Greene; 12-month lease from 9 Mar 2026 at $3,450/month; moved in around 11 Mar 2026; listing viewed by video 26 Feb 2026.
+- [[home/furniture-nyc]] — IKEA Red Hook order noted 2026-03-25: KIVIK sofa and MALM bed frame, delivery Sat 28 March to Apt 3R with assembly, about $1,387.
+- [[home/furniture-sale]] — Selling sofa, desk and bike in Hackney before the move, with a 25 Feb 2026 deadline; asking prices £180, £60, £350.
+- [[home/location]] — Maya moved from Hackney, London to New York (Brooklyn) in March 2026.
+- [[home/move-logistics]] — Sea-freight shipping plan (Atlas Crossing, about £1,900 quote requested), pickup mid-Feb, and landing in NY around 9 March 2026.
+- [[home/relocation-nyc]] — Move from London to Brooklyn, NYC for the Fernway job: landed 9 March 2026, first commute and start Tuesday 17 March 2026.
+- [[home/subway-payments]] — Paying for NYC subway with a UK contactless card until the US bank card arrives (as of 2026-03-16).
+- [[home/recurring-admin]] — Rent autopay (1st, $3,450) with balance reminder on the 28th; Con Ed bill reminder pending; recycling schedule conflicts (flagged).
+- [[plans/farewell-drinks-2026]] — Leaving drinks for about 20 on Sat 7 March 2026 at 19:00; chosen venue The Cat & Mutton (Hackney), not yet booked.
+- [[plans/birthday-dinner-2026]] — Maya's birthday dinner for 6 at Mildred's Yard, London Fields, Sat 10 Jan 2026 19:30.
+- [[plans/hearth-and-hook-dinner-2026]] — Friday 3 Apr 2026, 20:00, party of 3 with work colleagues at Hearth & Hook, Clinton Hill (noted, not confirmed booked).
+- [[plans/saltmarsh-dinner-2026]] — Confirmed dinner for 2 at Saltmarsh, Fort Greene, Fri 12 Jun 2026 19:00; grilled fish and oysters, wine pairing asked.
+- [[plans/ada-birthday-gift-2026]] — Matcha bowl and whisk set ($95, Brooklyn Clay Studio) shipped from NY to London for Ada's June birthday; order by mid-May, reminder asked for 10 May.
+- [[plans/lisbon-trip-2026]] — Lisbon trip with Ada moved from 9–12 May to Sat 16 – Tue 19 May 2026 (TAP flights; change approved 2026-05-02; appears to have happened by 2026-05-22).
+- [[work/design-system-review-2026-05]] — Design system talk to Fernway leads, Thu 21 May 2026 14:00, Room Hudson (5th fl); 15-minute structure drafted 2026-05-13.
+- [[work/quarterly-design-review-2026-06]] — Fernway quarterly design review, Wed 10 Jun 2026 14:00–15:00.
+- [[diet/vegetarian]] — Maya does not eat meat but eats fish (pescatarian as of 2026-03-30; previously vegetarian).
+- [[dining/petal-and-pine]] — Petal & Pine table for 2 on Sat 29 Nov 2025; profile notes vegetarian and tree nut allergy.
+- [[health/tree-nut-allergy]] — Maya has a tree nut allergy and carries an EpiPen; restaurants must be told; avoid cashew-based dishes.
+- [[health/annual-physical-2026]] — New-patient annual physical with Dr. Elena Ruiz, Clinton Hill Medical, Fri 5 Jun 2026 09:15; bring insurance card and ID.
+- [[health/dentist-chipped-tooth-2026]] — Chipped tooth; dentist at Clinton Hill Dental Arts (Myrtle Ave) Thu 28 May 2026 16:30, in-network with Aetna per listing (calendar set, clinic confirmation not seen).
+- [[finance/us-bank-account]] — Opening a US checking account in Brooklyn for Fernway salary; no SSN yet, so Chase Fulton St branch (fee waived with $500 direct deposit).
+- [[finance/uk-tax-return]] — Likely no UK tax return needed after leaving Loomhouse (PAYE only); P45 received 6 Mar 2026; P85 refund claim suggested (2026-04-21).
+- [[telecom/vodafone-contract]] — Vodafone UK phone contract ends 18 May 2026; plan is to downgrade now and cancel in May (reminder set).
+- [[travel/flight-preferences]] — Maya only takes morning departures (no red-eyes) and wants an aisle seat.
+- [[fitness/gym-search-2026]] — Gym search near Fort Greene (June 2026): yoga/spin classes under ~$100/mo; chose to try Fort Greene Yoga Collective $40 2-week intro first.
+- [[fitness/yoga-classes]] — Historical London Yoga Loft 7am classes (Jan–Feb 2026); no longer current.

@@ -1,0 +1,21 @@
+SESSION maya-21: Laundry near home (agent personal-assistant; created 2026-04-02T20:58:14Z)
+
+NOTE ABOUT THIS FILE: A generated example: a personal assistant helping a fictional user, Maya.
+
+=== thread ===
+
+USER:
+my building's laundry room is always broken. is there a wash and fold nearby?
+
+TOOL CALL search_places:
+query: wash and fold laundry service
+location: Fort Greene, Brooklyn, NY
+
+TOOL RESULT (search_places):
+1. Bubbles Laundromat · DeKalb Ave · $1.75/lb, next-day · ★4.5
+2. Clean Rinse · Myrtle Ave · $2.10/lb, same-day before 10am · ★4.2
+3. Rinse app · pickup & delivery · $2.49/lb · ★4.6
+Showing 3 of 14 results.
+
+ASSISTANT:
+Bubbles on DeKalb Ave is the closest and cheapest, at $1.75 a pound with next-day pickup. If you need it the same day, Clean Rinse on Myrtle Ave is quicker if you drop off before 10am.

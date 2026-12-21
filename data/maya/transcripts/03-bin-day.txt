@@ -1,0 +1,36 @@
+SESSION maya-03: Bin collection day (agent personal-assistant; created 2026-01-12T08:15:40Z)
+
+NOTE ABOUT THIS FILE: A generated example: a personal assistant helping a fictional user, Maya.
+
+=== thread ===
+
+USER:
+which day is recycling collected on my street? I keep missing it
+
+ASSISTANT:
+Let me check the council's collection calendar.
+
+TOOL CALL search_places:
+query: Hackney council recycling collection day lookup
+location: Hackney, London
+
+TOOL RESULT (search_places):
+1. Hackney Council · Find your collection day · hackney.gov.uk/bins
+   Enter your postcode. Recycling (blue sack) weekly. Food waste weekly.
+   Garden waste fortnightly (subscription). Collections may change on bank holidays.
+2. Recycle Now · What goes in which bin
+Showing 2 of 9 results.
+
+ASSISTANT:
+Hackney collects recycling weekly. The council page asks for your postcode to give the exact day. If you tell me your postcode, I'll set a weekly reminder for the night before.
+
+USER:
+ugh I'll do it later. just remind me to check tonight
+
+TOOL CALL calendar:
+action: create
+title: Look up bin day on hackney.gov.uk/bins
+when: 2026-01-12 20:00 Europe/London
+
+TOOL RESULT (calendar):
+Event created: Mon 12 Jan 2026, 20:00 GMT · Calendar: Personal

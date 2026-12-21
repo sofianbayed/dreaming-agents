@@ -1,0 +1,19 @@
+- [[build/tests]] — How to run the tidewick tests and checks; `make test` and `make check` pass from a fresh checkout with no env vars (since 2026-10-21 02:25).
+- [[cli/error-handling]] — Bad CLI input (unknown station, bad --at, non-positive hours) prints raw tracebacks; untested; proposed fix.
+- [[cli/predict-units]] — The predict --units m|ft option, its conversion and test gotchas.
+- [[cli/running]] — Verified CLI, check_style and make_fixtures commands, run from the repo root (2026-10-21).
+- [[config/data-directory]] — How tidewick locates station data (TIDEWICK_DATA_DIR override, else repo data/ via package path; not cwd; fixed 2026-10-21).
+- [[conventions/contributing]] — Contribution, style, commit and release rules from CONTRIBUTING.md.
+- [[dependencies/no-third-party]] — No third-party dependencies ever; unittest only, no pytest (decision 0001).
+- [[formats/legacy-0x-format]] — 0.x text format retired; legacy_parser.py to be deleted after two files convert; no new callers.
+- [[predictions/harmonics-code]] — Current internals of harmonics.py and predict.py after the 2026-10-21 readability refactor (no behaviour change; no direct harmonics test).
+- [[project/overview]] — What tidewick is, its layout, stations, commands and main decisions (ADR 0001, ADR 0002).
+- [[project/review-next-steps]] — Prioritized next steps from the 2026-10-21 review, plus docs that no longer match the code.
+- [[python/minimum-version]] — Python 3.11 minimum through end of 2026; pattern matching OK, no 3.12 features yet.
+- [[release/0-4-0]] — tidewick 0.4.0 changes (units, datum, config fix), prepared 2026-10-21; tag v0.4.0 not yet created.
+- [[release/process]] — Manual releases: changelog, bump __version__, tag vX.Y.Z; no CI publish yet.
+- [[stations/adding-a-station]] — Add a station with tools/make_fixtures.py; generated (synthetic) constituents, no datum field; verified with hollins-inlet.
+- [[stations/cape-mallow]] — Cape Mallow station data (mean level, offset, constituents) and its 2026-03-08 predicted highs.
+- [[stations/datum-field]] — Optional per-station datum string in stations.json (default MSL), printed in predict --at output since 2026-10-21.
+- [[stations/station-ids]] — Station ids are lowercase kebab-case, also file names; no underscores.
+- [[time/standard-time-no-dst]] — Times are local standard time year-round; no DST handling in the library; civil-clock tables run an hour ahead in DST.

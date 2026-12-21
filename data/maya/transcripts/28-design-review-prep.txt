@@ -1,0 +1,33 @@
+SESSION maya-28: Preparing a design review (agent personal-assistant; created 2026-05-13T22:17:45Z)
+
+NOTE ABOUT THIS FILE: A generated example: a personal assistant helping a fictional user, Maya.
+
+=== thread ===
+
+USER:
+I'm presenting the new design system to the leads next week. help me structure a 15 minute talk
+
+ASSISTANT:
+For 15 minutes, I'd use five parts:
+1. The problem (2 min): three screens showing today's inconsistent buttons and spacing.
+2. What we built (4 min): tokens, the 12 core components, and the docs site.
+3. Adoption so far (3 min): which teams have moved over, and what it saved them.
+4. What's next (3 min): dark mode and accessibility audits.
+5. The ask (3 min): one engineer from each squad for two sprints.
+
+USER:
+love it. when is the review again?
+
+TOOL CALL calendar:
+action: list
+from: 2026-05-13
+to: 2026-05-31
+filter: review
+
+TOOL RESULT (calendar):
+Thu 21 May 14:00-15:00  Design system review w/ leads (Fernway, 5th fl, Room Hudson)
+Wed 27 May 10:00-10:30  1:1 review w/ Priya (People Team) - 90-day check-in
+2 events
+
+ASSISTANT:
+Thursday 21 May at 2pm, in the Hudson room on the 5th floor. You've also got your 90-day check-in with Priya on 27 May.

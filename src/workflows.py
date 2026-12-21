@@ -16,7 +16,7 @@ class Workflow:
 
     def run(self, transcripts: list[Transcript]) -> dict:
         analyses = self.analyze_all(transcripts)              # map: parallel
-        failed = [tid for tid, r in analyses.items() if isinstance(r, Exception)]
+        failed = {tid: repr(r) for tid, r in analyses.items() if isinstance(r, Exception)}
         summary = self.organizer.organize()                   # reduce: alone
         return {"analyzed": len(analyses) - len(failed),
                 "failed": failed,

@@ -1,0 +1,38 @@
+SESSION maya-13: Cancelling the UK phone contract (agent personal-assistant; created 2026-02-21T11:26:34Z)
+
+NOTE ABOUT THIS FILE: A generated example: a personal assistant helping a fictional user, Maya.
+
+=== thread ===
+
+USER:
+how do I cancel my UK phone contract? I'm on Vodafone, the contract ends in may
+
+TOOL CALL read_email:
+query: from:vodafone.co.uk newer_than:1y
+
+TOOL RESULT (read_email):
+2 messages
+
+[1] From: Vodafone <no-reply@vodafone.co.uk>
+    Subject: Your bill is ready
+    Date: 2026-02-02
+    Body: Your bill of £34.00 will be collected on 12 Feb. Minimum term ends 18 May 2026.
+
+[2] From: Vodafone <offers@vodafone.co.uk>
+    Subject: Upgrade early and save
+    Date: 2026-01-19
+    Body: Get the latest phone from £0 upfront...
+
+ASSISTANT:
+Your minimum term ends on 18 May, so leaving now means an early termination fee, roughly the remaining monthly payments. Two cheaper options: text "PAC" to 65075 to switch your number to a new provider, or keep the line until May on the cheapest plan and cancel then. Since you'll want a US number anyway, I'd downgrade now and cancel in May.
+
+USER:
+ok remind me on 18 may to cancel
+
+TOOL CALL calendar:
+action: create
+title: Cancel Vodafone (term ends today)
+when: 2026-05-18 10:00 Europe/London
+
+TOOL RESULT (calendar):
+Event created: Mon 18 May 2026, 10:00 BST · Calendar: Personal

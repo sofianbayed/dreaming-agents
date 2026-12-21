@@ -1,0 +1,28 @@
+SESSION maya-29: Grilled sardines at home (agent personal-assistant; created 2026-05-22T20:03:58Z)
+
+NOTE ABOUT THIS FILE: A generated example: a personal assistant helping a fictional user, Maya.
+
+=== thread ===
+
+USER:
+still dreaming about the grilled sardines we had in alfama last weekend. can I make them at home without a grill?
+
+ASSISTANT:
+Yes, with a very hot pan or the oven grill:
+1. Leave the sardines whole, gutted, and salt them generously 30 minutes ahead.
+2. Heat a cast-iron pan until it's smoking. Brush the fish with oil.
+3. Cook 3 to 4 minutes a side, until the skin chars and blisters.
+4. Serve on bread with roasted peppers and lemon, like in Lisbon.
+Fresh sardines are in season in late spring. Try the fish counter at a Brooklyn market.
+
+USER:
+where can I get fresh ones near me?
+
+TOOL CALL search_places:
+query: fresh whole sardines fishmonger
+location: Fort Greene, Brooklyn, NY
+
+TOOL RESULT (search_places):
+1. Greene Grape Provisions · Fulton St · Fish counter, call ahead for sardines
+2. Fish Tales · Court St, Cobble Hill · Wide selection · ★4.7
+Showing 2 of 6 results.

@@ -1,0 +1,25 @@
+SESSION maya-11: Galentine's dinner at home (agent personal-assistant; created 2026-02-14T17:03:29Z)
+
+NOTE ABOUT THIS FILE: A generated example: a personal assistant helping a fictional user, Maya.
+
+=== thread ===
+
+USER:
+hosting galentine's tonight, 5 of us. need a veggie main that looks fancy but takes under an hour
+
+TOOL CALL search_places:
+query: impressive vegetarian main under 1 hour dinner party
+location: web
+
+TOOL RESULT (search_places):
+1. Whole roasted cauliflower with tahini · 55 min · ★4.8 (3,102)
+2. Beetroot tarte tatin · 50 min · ★4.6 (721)
+3. Mushroom wellington · 1h20 · ★4.7 (5,418)
+4. Lemon & pea risotto · 35 min · ★4.5 (1,207)
+Showing 4 of 2,240 results.
+
+ASSISTANT:
+The whole roasted cauliflower with tahini looks dramatic on the table and takes 55 minutes, most of it hands-off in the oven. Wellington would be the showstopper, but it's over your hour. Want the method?
+
+USER:
+cauliflower it is

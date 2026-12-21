@@ -8,7 +8,7 @@ from src.config import MEMORY_DIR, RUNS_DIR, TRANSCRIPTS_DIR
 from src.evaluation import format_summary, load_questions, run_eval, summarize
 from src.safety import scan_for_secrets
 from src.snapshots import MemorySnapshots
-from src.transcripts import MayaTranscriptLoader, Transcript
+from src.transcripts import SessionTranscriptLoader, Transcript
 from src.workflows import Workflow
 
 
@@ -70,7 +70,7 @@ class NightlyDream:
 
     def new_sessions(self, state: dict, max_new: int | None) -> list[Transcript]:
         """Sessions not dreamed about yet, oldest first."""
-        transcripts = MayaTranscriptLoader(TRANSCRIPTS_DIR).load()
+        transcripts = SessionTranscriptLoader(TRANSCRIPTS_DIR).load()
         new = [t for t in transcripts if t.id not in state["processed"]]
         return new[:max_new] if max_new else new
 
@@ -83,6 +83,8 @@ class NightlyDream:
     def dream(self, new: list[Transcript], before: str) -> tuple[list[str], set[str]]:
         result = self.workflow.run(new)
         failed = set(result["failed"])
+        for sid, error in result["failed"].items():
+            print(f"analyzer failed on {sid}: {error[:500]}")
         ok = [t.id for t in new if t.id not in failed]
         # roll back only if every analyzer failed; failed sessions are retried next run
         if not ok:

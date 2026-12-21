@@ -1,0 +1,24 @@
+SESSION maya-15: Farewell drinks (agent personal-assistant; created 2026-03-04T22:31:08Z)
+
+NOTE ABOUT THIS FILE: A generated example: a personal assistant helping a fictional user, Maya.
+
+=== thread ===
+
+USER:
+I'm having leaving drinks on saturday 7th before I fly, maybe 20 people. need a pub in hackney with a space we can take over
+
+TOOL CALL search_places:
+query: pub private area 20 people Saturday
+location: Hackney, London
+
+TOOL RESULT (search_places):
+1. The Cat & Mutton ★4.4 · Broadway Market · Upstairs room up to 40 · Free with £300 minimum spend
+2. The Dove ★4.5 · Broadway Market · Belgian beers · Back room for 25 · Book by phone
+3. Pub on the Park ★4.2 · London Fields · Garden, heated · No bookings on Saturdays
+Showing 3 of 18 results.
+
+ASSISTANT:
+The Cat & Mutton's upstairs room is free if your group spends £300, which 20 people will easily pass. The Dove's back room fits 25 but you have to phone. Pub on the Park doesn't take Saturday bookings. Shall I note the Cat & Mutton?
+
+USER:
+yes, 7pm saturday

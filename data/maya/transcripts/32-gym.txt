@@ -1,0 +1,24 @@
+SESSION maya-32: Joining a gym (agent personal-assistant; created 2026-06-08T19:22:31Z)
+
+NOTE ABOUT THIS FILE: A generated example: a personal assistant helping a fictional user, Maya.
+
+=== thread ===
+
+USER:
+I want to join a gym near home with good classes. not crazy expensive
+
+TOOL CALL search_places:
+query: gym with yoga and spin classes under 100 per month
+location: Fort Greene, Brooklyn, NY
+
+TOOL RESULT (search_places):
+1. Crunch Fitness · Fulton St · $35/mo base, classes in Peak plan $65/mo
+2. Fort Greene Yoga Collective · Lafayette Ave · Unlimited yoga $145/mo · Intro: 2 weeks for $40
+3. Blink Fitness · Atlantic Ave · $29/mo · No classes
+Prices before tax and joining fees.
+
+ASSISTANT:
+If you mostly want yoga, the Fort Greene Yoga Collective's 2 weeks for $40 is a cheap way to try it before committing. For an all-round gym with classes, Crunch's Peak plan at $65 a month is the best value. Blink is cheapest but has no classes.
+
+USER:
+I'll try the yoga intro first

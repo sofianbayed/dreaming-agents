@@ -74,7 +74,7 @@ class MemoryStore:
         """Find lines in memory files that match a regular expression.
 
         Args:
-            pattern: Regular expression, e.g. "Lisbon|flight".
+            pattern: Regular expression, e.g. "TIDEWICK_[A-Z_]+".
         """
         hits = []
         for file in sorted(self.root.glob("**/*")):
@@ -96,6 +96,11 @@ class MemoryStore:
             if not full.is_file():
                 raise ToolException(f"No file at {path}.")
             full.unlink()
+            # drop folders the delete left empty, so the layout stays clean
+            parent = full.parent
+            while parent != self.root and not any(parent.iterdir()):
+                parent.rmdir()
+                parent = parent.parent
         return f"Deleted {path}."
 
     def tools(self, allow_delete: bool = False) -> list[BaseTool]:

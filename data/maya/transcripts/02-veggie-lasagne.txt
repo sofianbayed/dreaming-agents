@@ -1,0 +1,28 @@
+SESSION maya-02: Vegetarian lasagne for friends (agent personal-assistant; created 2026-01-09T19:02:11Z)
+
+NOTE ABOUT THIS FILE: A generated example: a personal assistant helping a fictional user, Maya.
+
+=== thread ===
+
+USER:
+cooking for 4 on sunday, need a big vegetarian lasagne recipe that's not just cheese on cheese
+
+TOOL CALL search_places:
+query: vegetarian lasagne recipe serves 4 roasted vegetables
+location: web
+
+TOOL RESULT (search_places):
+1. Roasted squash & spinach lasagne · BBC Good Food · 1h30 · ★4.7 (2,310)
+2. Mushroom & lentil ragu lasagne · The Guardian Cook · 1h45 · ★4.6 (884)
+3. Ultimate four-cheese lasagne · Delish · 1h10 · Sponsored
+4. Courgette & ricotta lasagne · Waitrose · 1h15 · ★4.4 (402)
+Showing 4 of 1,880 results.
+
+ASSISTANT:
+The mushroom and lentil ragu lasagne is the one I'd make: it's hearty and has real texture, so nobody will miss meat. The squash and spinach one is a good lighter option. Want the shopping list for the mushroom one?
+
+USER:
+yes please
+
+ASSISTANT:
+Shopping list for 4: 500g chestnut mushrooms, 250g green lentils, 2 tins chopped tomatoes, 1 onion, 3 garlic cloves, 12 lasagne sheets, 500ml milk, 40g butter, 40g flour, 100g parmesan (check it's vegetarian, many aren't), and fresh thyme.

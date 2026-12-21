@@ -1,4 +1,5 @@
 from langchain.agents import create_agent
+from langchain.agents.middleware import ToolCallLimitMiddleware
 from langchain_core.tools import ToolException
 
 from src.config import MEMORY_DIR, MODEL
@@ -6,6 +7,8 @@ from src.memory import MemoryStore
 from src.prompts import CONSUMER_PROMPT, NO_MEMORY_PROMPT
 
 INDEX_LIMIT = 4096
+# same reading budget for every setup: a real assistant can't reread all history per question
+MAX_TOOL_CALLS = 4
 
 
 class ConsumerAgent:
@@ -19,7 +22,10 @@ class ConsumerAgent:
             memory = MemoryStore(memory_dir, read_only=True)
             tools = memory.tools()
             prompt = CONSUMER_PROMPT.format(index=self._index(memory))
-        self.agent = create_agent(model, tools=tools, system_prompt=prompt)
+        self.agent = create_agent(
+            model, tools=tools, system_prompt=prompt,
+            middleware=[ToolCallLimitMiddleware(run_limit=MAX_TOOL_CALLS, exit_behavior="continue")],
+        )
 
     @staticmethod
     def _index(memory: MemoryStore) -> str:

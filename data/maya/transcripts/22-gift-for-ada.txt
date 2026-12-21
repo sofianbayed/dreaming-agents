@@ -1,0 +1,24 @@
+SESSION maya-22: Birthday gift for Ada (agent personal-assistant; created 2026-04-08T12:12:09Z)
+
+NOTE ABOUT THIS FILE: A generated example: a personal assistant helping a fictional user, Maya.
+
+=== thread ===
+
+USER:
+Ada's birthday is in june. I want to send something from NY that will arrive in London on time. she loves ceramics and anything matcha
+
+TOOL CALL search_places:
+query: handmade ceramic matcha bowl set ships to UK
+location: New York, NY
+
+TOOL RESULT (search_places):
+1. Brooklyn Clay Studio · Hand-thrown matcha bowl + whisk · $95 · Ships to UK 10-14 days
+2. Ippodo Tea NY · Matcha starter kit · $78 · Ships internationally 7-10 days
+3. Etsy · Ceramic chawan, speckled · $54 · Ships from Japan 3-4 weeks
+Shipping times are estimates. Customs fees may apply.
+
+ASSISTANT:
+The Brooklyn Clay Studio set fits her perfectly: a hand-thrown bowl with a whisk, made locally, for $95. To be safe with UK customs, order by mid-May. Want me to set a reminder?
+
+USER:
+yes, remind me may 10

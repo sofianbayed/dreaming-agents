@@ -1,0 +1,15 @@
+SESSION maya-33: Wine with dinner (agent personal-assistant; created 2026-06-12T17:40:12Z)
+
+NOTE ABOUT THIS FILE: A generated example: a personal assistant helping a fictional user, Maya.
+
+=== thread ===
+
+USER:
+dinner at saltmarsh tonight, I want to look like I know wine. what goes with grilled fish and oysters?
+
+ASSISTANT:
+Order something crisp, dry and a little salty:
+- With oysters: Muscadet, or a Chablis if you want to treat yourself.
+- With grilled fish: Albariño or Vinho Verde. You'll recognise the style from Lisbon.
+- If they have it, an assyrtiko from Santorini goes with everything on a seafood menu.
+Tip: ask the sommelier for "something mineral, under $70". It sounds like you know what you're doing.

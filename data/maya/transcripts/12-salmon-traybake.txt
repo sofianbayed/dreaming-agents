@@ -1,0 +1,21 @@
+SESSION maya-12: Quick dinner from the fridge (agent personal-assistant; created 2026-02-18T19:47:51Z)
+
+NOTE ABOUT THIS FILE: A generated example: a personal assistant helping a fictional user, Maya.
+
+=== thread ===
+
+USER:
+I have salmon, a lemon, some potatoes and green beans. make me something easy for one, I'm exhausted from packing
+
+ASSISTANT:
+A one-tray salmon dinner:
+1. Heat the oven to 200C. Halve the potatoes, toss them in oil and salt, and roast for 20 minutes.
+2. Add the green beans and the salmon, skin down, with lemon slices on top. Drizzle with oil.
+3. Roast for 12 to 15 minutes more, until the salmon flakes.
+Serve with the roasting juices and a squeeze of lemon. About 40 minutes, one tray to wash.
+
+USER:
+perfect. also how long does cooked salmon keep? I'll make two portions
+
+ASSISTANT:
+Up to 2 days in the fridge in a sealed container. Eat it cold on a salad, or reheat it gently so it doesn't dry out.
