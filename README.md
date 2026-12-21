@@ -45,7 +45,7 @@ The dream is a map-reduce over session transcripts:
 ## Project structure
 
 ```text
-dreaming-for-agents/
+dreaming-agents/
 ├── dream.py             # runs one dream, by hand or from cron
 ├── evaluate.py          # compares no memory, raw transcripts and dreamed memory
 ├── ask.py               # asks the reader two sample questions
@@ -79,8 +79,8 @@ You need:
 - an [Anthropic API key](https://console.anthropic.com/)
 
 ```bash
-git clone https://github.com/sofianbayed/dreaming-for-agents.git
-cd dreaming-for-agents
+git clone https://github.com/sofianbayed/dreaming-agents.git
+cd dreaming-agents
 uv sync
 echo "ANTHROPIC_API_KEY=your-key" > .env
 ```
@@ -136,7 +136,7 @@ git --git-dir=memory.git diff HEAD~1 HEAD
 ### Run it every night
 
 ```cron
-0 3 * * * cd /path/to/dreaming-for-agents && uv run dream.py --gate >> runs/dream.log 2>&1
+0 3 * * * cd /path/to/dreaming-agents && uv run dream.py --gate >> runs/dream.log 2>&1
 ```
 
 Cron has a minimal `PATH`, so you may need the full path to `uv`.
@@ -157,7 +157,7 @@ This is a small test on one project, and scores move by a point or so between ru
 
 Both datasets are fictional.
 
-- **`tidewick-coding-agent`** (default): ten sessions of a coding agent working on a small Python project that predicts tides, plus a page of maintainers' notes. Some facts change partway through, and others only show up in tool output.
+- **`tidewick-coding-agent`** (default): ten sessions of a coding agent working on a small Python project that predicts tides, plus a page of maintainers' notes. Some facts change partway through, and others only show up in tool output. The transcripts come from [Anthropic's Claude cookbooks](https://github.com/anthropics/claude-cookbooks), used under the MIT license (see `data/tidewick-coding-agent/NOTICE`).
 - **`maya`**: 33 everyday assistant conversations with one person who moves from London to New York.
 
 ### Use your own transcripts
