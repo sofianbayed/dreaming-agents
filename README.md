@@ -1,3 +1,5 @@
+<img src="assets/banner.svg" alt="Scattered notes in many colors settle into a tidy crescent moon, sorted by color." width="100%">
+
 # Dreaming for agents
 
 A nightly job that rereads an agent's past sessions and rewrites its memory, so the next session starts from facts that are current, merged and easy to find.
