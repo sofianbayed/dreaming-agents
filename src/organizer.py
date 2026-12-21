@@ -1,5 +1,6 @@
 from langchain.agents import create_agent
 
+from src.config import MODEL
 from src.memory import MemoryStore
 from src.prompts import ORGANIZER_PROMPT
 
@@ -7,7 +8,7 @@ from src.prompts import ORGANIZER_PROMPT
 class OrganizerAgent:
     """Cleans up the memory folder after all analyzers have run."""
 
-    def __init__(self, memory: MemoryStore, model: str = "anthropic:claude-sonnet-5-5"):
+    def __init__(self, memory: MemoryStore, model: str = MODEL):
         self.agent = create_agent(
             model,
             tools=memory.tools(allow_delete=True),

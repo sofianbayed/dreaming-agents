@@ -43,7 +43,7 @@ class TranscriptLoader(ABC):
     def parse(self, path: Path) -> Transcript: ...
 
 
-class CookbookTranscriptLoader(TranscriptLoader):
+class MayaTranscriptLoader(TranscriptLoader):
     HEADER = re.compile(
         r"^SESSION (?P<session_id>\S+): (?P<title>.+?) "
         r"\(agent (?P<agent>[^;]+); created (?P<created>[^)]+)\)$"

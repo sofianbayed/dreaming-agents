@@ -1,0 +1,44 @@
+SESSION maya-03: Apartment hunt, Williamsburg shortlist (agent personal-assistant; created 2026-01-29T20:47:30Z)
+
+NOTE ABOUT THIS FILE: A generated example: a personal assistant helping a fictional user, Maya.
+
+=== thread ===
+
+USER:
+accepted the fernway job!! 🎉 now I need somewhere to live. budget is $3,200 a month max. I've heard williamsburg is nice? I want a one bed, some light, and not a terrible commute
+
+ASSISTANT:
+Congratulations! Williamsburg is a good start: lively, lots of cafes, and the L train. Let me search one-beds there under $3,200.
+
+TOOL CALL search_places:
+query: 1 bedroom apartment for rent under 3200
+location: Williamsburg, Brooklyn, NY
+
+TOOL RESULT (search_places):
+1. 1BR · N 6th St · $3,150/mo · 550 sq ft · 4th floor walk-up · South-facing
+   Available 1 Mar · No fee · Laundry in building · Listed 3 days ago
+2. 1BR · Grand St · $2,950/mo · 480 sq ft · Elevator · Faces airshaft
+   Available 15 Feb · Broker fee 1 month · Listed 9 days ago
+3. 1BR · Bedford Ave · $3,400/mo · 610 sq ft · Doorman · Gym · Featured
+   Available now · No pets · Listed today
+4. 1BR · Metropolitan Ave · $3,100/mo · 520 sq ft · Big windows · Near L
+   Available 1 Mar · No fee · Listed 1 day ago
+Showing 4 of 112 listings. Prices may change. Report a listing.
+
+ASSISTANT:
+Two fit your budget and want for light: N 6th St ($3,150, south-facing, walk-up) and Metropolitan Ave ($3,100, big windows, near the L). Grand St is cheaper but faces an airshaft and has a broker fee. Bedford Ave is over budget. Where's the Fernway office, so I can check commutes?
+
+USER:
+DUMBO
+
+ASSISTANT:
+From Williamsburg to DUMBO is about 30 to 40 minutes, with a change, or a bike ride over the bridges in about 25 minutes. Doable, though not ideal.
+
+USER:
+hmm ok. I like williamsburg vibes though. let's shortlist N 6th and Metropolitan and I'll do video viewings
+
+ASSISTANT:
+Shortlisted: N 6th St ($3,150) and Metropolitan Ave ($3,100), both available 1 March. Since you can't be there, I'd ask each agent for a live video tour, not a recorded one. Want me to look for slots next week?
+
+USER:
+yes please

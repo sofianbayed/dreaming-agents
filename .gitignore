@@ -1,5 +1,5 @@
 .env
 .venv
-data/memory.git/
-data/dream.lock
-data/logs/
+memory.git/
+runs/dream.lock
+runs/logs/

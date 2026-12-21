@@ -1,9 +1,0 @@
-- [[decisions/python-and-dependencies]] — Python 3.11 minimum; no third-party deps, unittest only.
-- [[decisions/legacy-parser]] — 0.x format retired; legacy_parser.py to be deleted, no new callers.
-- [[decisions/time-handling]] — Local standard time only, no DST handling; the cape-mallow "hour off" report was expected behaviour, fixed with docs wording.
-- [[decisions/open-questions]] — Undecided: CI publishing, unused utc_offset_hours, legacy_parser deletion (datum question resolved 2026-10-21).
-- [[release/process]] — Manual release steps (tag vX.Y.Z); 0.4.0 changelog/version done 2026-10-21, tag v0.4.0 not created; no CI publishing.
-- [[project/overview]] — what tidewick is, module layout, data format, CLI usage, the data-dir config, the optional station datum field, and the 2026-10-21 review findings (stale docs, CLI tracebacks, test gaps).
-- [[project/conventions]] — contributing rules: stdlib only, style limits, commits, releases, the frozen legacy parser, and the kebab-case station id convention.
-- [[build/tests]] — make targets, the `make test` cwd failure (fixed in config.py, 06-ci-data-dir) with old workarounds, and the style check.
-- [[build/add-station]] — verified recipe and caveats for adding a station with tools/make_fixtures.py (hollins-inlet).

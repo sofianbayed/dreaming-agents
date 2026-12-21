@@ -1,6 +1,7 @@
 from langchain.agents import create_agent
 from langchain_core.tools import ToolException
 
+from src.config import MEMORY_DIR, MODEL
 from src.memory import MemoryStore
 from src.prompts import CONSUMER_PROMPT, NO_MEMORY_PROMPT
 
@@ -10,8 +11,8 @@ INDEX_LIMIT = 4096
 class ConsumerAgent:
     """A fresh session that answers questions from memory, without changing it."""
 
-    def __init__(self, memory_dir: str | None = "data/memory",
-                 model: str = "anthropic:claude-sonnet-5-5"):
+    def __init__(self, memory_dir: str | None = str(MEMORY_DIR),
+                 model: str = MODEL):
         if memory_dir is None:
             tools, prompt = [], NO_MEMORY_PROMPT
         else:
@@ -32,7 +33,7 @@ class ConsumerAgent:
 
     def ask(self, question: str) -> dict | Exception:
         result = self.agent.invoke({"messages": [{"role": "user", "content": question}]})
-        return result if isinstance(result, Exception) else self._summary(result)
+        return self._summary(result)
 
     def ask_many(self, questions: list[str], max_concurrency: int = 4) -> list[dict | Exception]:
         results = self.agent.batch(

@@ -3,11 +3,9 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from src.config import QUESTIONS_FILE
 from src.consumer import ConsumerAgent
 from src.judge import Judge
-
-QUESTIONS_FILE = Path(__file__).resolve().parent.parent / "data" / "cookbook" / "eval_questions.json"
-
 
 def load_questions(path: Path = QUESTIONS_FILE) -> list[dict]:
     return json.loads(Path(path).read_text())

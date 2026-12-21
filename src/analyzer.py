@@ -1,5 +1,6 @@
 from langchain.agents import create_agent
 
+from src.config import MODEL
 from src.memory import MemoryStore
 from src.prompts import ANALYZER_PROMPT
 from src.transcripts import Transcript
@@ -8,7 +9,7 @@ from src.transcripts import Transcript
 class AnalyzerAgent:
     """Reads one transcript and updates the memory folder."""
 
-    def __init__(self, memory: MemoryStore, model: str = "anthropic:claude-sonnet-5-5"):
+    def __init__(self, memory: MemoryStore, model: str = MODEL):
         self.agent = create_agent(
             model,
             tools=memory.tools(),

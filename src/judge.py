@@ -3,6 +3,7 @@ from typing import Literal
 from langchain.chat_models import init_chat_model
 from pydantic import BaseModel, Field
 
+from src.config import MODEL
 from src.prompts import JUDGE_PROMPT
 
 
@@ -13,7 +14,7 @@ class Verdict(BaseModel):
 
 
 class Judge:
-    def __init__(self, model: str = "anthropic:claude-sonnet-5-5"):
+    def __init__(self, model: str = MODEL):
         self.llm = init_chat_model(model).with_structured_output(Verdict, method="json_schema")
 
     def grade(self, item: dict, answer: str) -> Verdict:

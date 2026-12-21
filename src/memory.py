@@ -74,7 +74,7 @@ class MemoryStore:
         """Find lines in memory files that match a regular expression.
 
         Args:
-            pattern: Regular expression, e.g. "TIDEWICK_[A-Z_]+".
+            pattern: Regular expression, e.g. "Lisbon|flight".
         """
         hits = []
         for file in sorted(self.root.glob("**/*")):
