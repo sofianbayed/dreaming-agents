@@ -21,18 +21,10 @@ The result is a folder of small Markdown files. There is no database and there a
 
 The dream is a map-reduce over session transcripts:
 
-```mermaid
-flowchart LR
-    T1[Session 01] --> A1[Analyzer]
-    T2[Session 02] --> A2[Analyzer]
-    T3[Session ...] --> A3[Analyzer]
-    A1 --> R[(memory/<br/>rough)]
-    A2 --> R
-    A3 --> R
-    R --> O[Organizer]
-    O --> C[(memory/<br/>clean + _index.md)]
-    C --> S[Next session<br/>read-only]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/map-reduce-dark.png">
+  <img src="docs/images/map-reduce-light.png" alt="Each session goes to its own analyzer, all in parallel. They write to a rough shared memory folder, which a single organizer turns into a clean, indexed one." width="736">
+</picture>
 
 1. **Map.** Each transcript gets its own analyzer agent, and they run in parallel. An analyzer reads the session, checks what memory already says, and updates the shared folder.
 2. **Reduce.** One organizer agent then works alone on the whole folder. It merges overlapping files, resolves conflicts by date, repairs links and rebuilds `_index.md`.
@@ -40,14 +32,10 @@ flowchart LR
 
 `dream.py` wraps this so that it can run unattended:
 
-```mermaid
-flowchart LR
-    L[Take the lock] --> N[Find new sessions] --> S[Snapshot memory] --> D[Dream]
-    D --> X[Scan for secrets] --> G[Eval gate<br/>optional] --> K[Keep it]
-    D -. every analyzer failed .-> B[Roll back]
-    X -. key or token found .-> B
-    G -. score got worse .-> B
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/nightly-run-dark.png">
+  <img src="docs/images/nightly-run-light.png" alt="The nightly run takes the lock, finds new sessions, snapshots memory, dreams, scans for secrets, runs the optional eval gate and keeps the result. If every analyzer fails, a secret is found or the score drops, it rolls back to the snapshot." width="736">
+</picture>
 
 - Agents only get the file tools in `MemoryStore`. They have no shell and no network access, and paths outside the memory folder are refused.
 - Only the organizer can delete files, and the reader can't write at all.
@@ -78,7 +66,7 @@ dreaming-for-agents/
 ├── data/                # transcripts and eval questions, one folder per dataset
 ├── memory/              # what the dream produces (a finished example is included)
 ├── runs/                # which sessions are processed, and eval results
-└── docs/                # notes and outline
+└── docs/                # notes, outline and the images in this README
 ```
 
 ## Getting started
