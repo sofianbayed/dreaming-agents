@@ -22,8 +22,8 @@ The result is a folder of small Markdown files. There is no database and there a
 The dream is a map-reduce over session transcripts:
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/map-reduce-dark.png">
-  <img src="docs/images/map-reduce-light.png" alt="Each session goes to its own analyzer, all in parallel. They write to a rough shared memory folder, which a single organizer turns into a clean, indexed one." width="736">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/map-reduce-dark.png">
+  <img src="assets/map-reduce-light.png" alt="Each session goes to its own analyzer, all in parallel. They write to a rough shared memory folder, which a single organizer turns into a clean, indexed one." width="736">
 </picture>
 
 1. **Map.** Each transcript gets its own analyzer agent, and they run in parallel. An analyzer reads the session, checks what memory already says, and updates the shared folder.
@@ -33,8 +33,8 @@ The dream is a map-reduce over session transcripts:
 `dream.py` wraps this so that it can run unattended:
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/nightly-run-dark.png">
-  <img src="docs/images/nightly-run-light.png" alt="The nightly run takes the lock, finds new sessions, snapshots memory, dreams, scans for secrets, runs the optional eval gate and keeps the result. If every analyzer fails, a secret is found or the score drops, it rolls back to the snapshot." width="736">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/nightly-run-dark.png">
+  <img src="assets/nightly-run-light.png" alt="The nightly run takes the lock, finds new sessions, snapshots memory, dreams, scans for secrets, runs the optional eval gate and keeps the result. If every analyzer fails, a secret is found or the score drops, it rolls back to the snapshot." width="736">
 </picture>
 
 - Agents only get the file tools in `MemoryStore`. They have no shell and no network access, and paths outside the memory folder are refused.
@@ -66,7 +66,7 @@ dreaming-for-agents/
 ├── data/                # transcripts and eval questions, one folder per dataset
 ├── memory/              # what the dream produces (a finished example is included)
 ├── runs/                # which sessions are processed, and eval results
-└── docs/                # notes, outline and the images in this README
+└── assets/              # images used in this README
 ```
 
 ## Getting started

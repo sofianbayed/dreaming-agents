@@ -3,3 +3,8 @@
 memory.git/
 runs/dream.lock
 runs/logs/
+
+# local only
+/docs/
+AGENTS.md
+CLAUDE.md
